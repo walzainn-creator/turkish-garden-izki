@@ -1,4 +1,4 @@
-const PREFIX='turkish-garden-izki-',CACHE=PREFIX+'v1';
+const PREFIX='turkish-garden-izki-',CACHE=PREFIX+'v2';
 const CORE=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())));
 // يحذف نسخ هذا التطبيق القديمة فقط ولا يلمس بقية التطبيقات على نفس العنوان

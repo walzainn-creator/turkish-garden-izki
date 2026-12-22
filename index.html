@@ -59,6 +59,13 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:22px 0 12px} 
 @media(max-width:620px){.heroCard{border-radius:23px;padding:23px 19px}.dishMain{padding:12px;gap:10px}.sheet{top:auto;bottom:0;height:min(94dvh,820px);border-radius:22px 22px 0 0;transform:translateY(105%)}.sheet.open{transform:none}}
 @media(max-width:400px){.choiceGrid{grid-template-columns:minmax(0,1fr)}.navBtn{padding:9px 10px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+/* loyalty + quick WhatsApp */
+.loyal{display:flex;align-items:center;gap:12px;margin-top:11px;border-radius:17px;padding:13px 14px;border:1px solid var(--line2);background:linear-gradient(135deg,rgba(212,175,55,.17),rgba(23,101,95,.28))} .loyal .star{width:52px;height:52px;flex:none;border-radius:15px;display:grid;place-items:center;font-weight:900;font-size:20px;color:#2a1a05;background:linear-gradient(135deg,#f3dc8a,#c9a02c)} .loyal .lt{flex:1;min-width:0} .loyal .lt b{display:block;font-size:16px;color:var(--gold2)} .loyal .lt span{font-size:13px;color:#d3e0dd;display:block;line-height:1.5}
+.lbtn{position:relative;overflow:hidden;border:1px solid var(--line);background:var(--glass2);border-radius:12px;min-height:44px;padding:8px 14px;font-weight:800;font-size:14px} .lbtn.gold{border:0;background:linear-gradient(135deg,#f3dc8a,#c9a02c);color:#2a1a05} .lbtn.red{color:var(--danger)}
+.earn{border:1px dashed var(--line2);border-radius:12px;padding:9px 11px;font-size:13.5px;font-weight:700;color:var(--gold2)}
+.waFloat{position:fixed;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:69;display:flex;align-items:center;gap:7px;background:linear-gradient(135deg,#1f9d61,#146c43);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:99px;min-height:50px;padding:8px 17px;font-weight:800;box-shadow:0 10px 28px rgba(0,0,0,.55);transition:bottom .2s} .waFloat svg{width:21px;height:21px} .waFloat.up{bottom:calc(76px + env(safe-area-inset-bottom))}
+dialog{border:1px solid var(--line2);border-radius:22px;background:#0a1716;color:var(--ink);width:min(480px,94%);max-height:86dvh;padding:18px;overflow:auto} dialog::backdrop{background:rgba(0,0,0,.76)} dialog h3{margin:0 0 6px;font-size:21px;font-weight:900} dialog p{margin:0 0 14px;color:var(--muted);font-size:14.5px;line-height:1.7} .dbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px} .dbtns .lbtn{flex:1}
+.ord{border-top:1px solid var(--line);padding:11px 0;font-size:14px} .ord div{display:flex;justify-content:space-between;gap:8px;font-weight:800} .ord div b{color:var(--gold2);white-space:nowrap} .ord small{display:block;color:var(--muted);font-size:13px;margin:2px 0 8px}
 </style>
 </head>
 <body>
@@ -84,6 +91,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:22px 0 12px} 
     <div class="infoCard"><b>رقم التحويل</b><span dir="ltr">72663955</span><button class="copyMini" id="copyBank">نسخ</button></div>
   </div>
   <div class="notice">⚠️ <b>تنبيه:</b> هذا الموقع مخصص للطلب من <b>فرع إزكي فقط</b>. في طلب التوصيل يتم إرفاق الموقع، ثم سيتم النظر في الموقع وتحديد قيمة التوصيل من قِبل الفرع.</div>
+  <div class="loyal"><div class="star" id="ptBig">★</div><div class="lt"><b id="ptTitle">نقاط الولاء</b><span id="ptSub"></span></div><button class="lbtn" id="accBtn">حسابي</button></div>
   <div class="appCard"><span>التطبيق على هاتفك</span><button id="installBtn">تثبيت</button><button id="shareBtn">مشاركة</button></div>
 </div></section>
 
@@ -95,6 +103,8 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:22px 0 12px} 
 
 <footer><div class="wrap">الحديقة التركية — فرع إزكي<div class="sig"><small>DESIGNED BY</small><b class="shine">WAIL ELZAIN</b></div></div></footer>
 
+<a class="waFloat" id="waFloat" href="https://wa.me/96872304488?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D9%84%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20-%20%D9%81%D8%B1%D8%B9%20%D8%A5%D8%B2%D9%83%D9%8A" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9h8M8 12h5"/></svg>واتساب</a>
+<dialog id="accDlg"></dialog><dialog id="sentDlg"></dialog>
 <button class="floatCart" id="floatCart" hidden><span>عرض الطلب • <span id="floatCount">0</span></span><strong id="floatTotal">0.000 ر.ع</strong></button>
 <div class="cartOverlay" id="cartOverlay"></div>
 <aside class="sheet" id="sheet" aria-hidden="true">
@@ -113,6 +123,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:22px 0 12px} 
       <div class="transferBox" id="transferBox"><b>رقم التحويل:</b> <span dir="ltr">72663955</span> <button class="copyMini" id="copyBankCart">نسخ</button></div>
       <input class="field" id="customerName" placeholder="الاسم (اختياري)">
       <div id="pickupPhoneWrap"><input class="field" id="customerPhone" inputmode="tel" autocomplete="tel" placeholder="رقم الهاتف (اختياري للاستلام)"></div>
+      <div class="earn" id="earnLine"></div>
       <textarea class="field" id="orderNote" rows="2" placeholder="ملاحظة عامة على الطلب (اختياري)"></textarea>
     </div>
     <div class="hint">الإجمالي المعروض لقيمة الأصناف المسعّرة فقط. أي صنف يظهر «السعر عند الفرع» يتم تأكيد قيمته من الفرع، ورسوم التوصيل يحددها الفرع بعد مراجعة الموقع.</div>
@@ -162,6 +173,43 @@ const $=id=>document.getElementById(id),fmt=n=>Number(n).toFixed(3)+' ر.ع';
 let cat='الكل',expanded=null,cart=JSON.parse(localStorage.getItem('tg_izki_cart_v2')||'{}'),orderType='pickup',payment='cash',coords=null,locFailed=false;
 Object.entries(cart).forEach(([k,c])=>{const x=MENU[c?.id],o=x?.options?.find(o=>o[0]===c.opt);if(!x||(x.options&&!o)||!(c.qty>0))delete cart[k];else c.price=x.options?o[1]:x.price});
 
+/* ===== الولاء وقاعدة بيانات العميل ===== */
+const POINTS_PER_RIAL=1;   // عدد النقاط عن كل ريال كامل
+const REWARD_TEXT='';      // اكتب المكافأة هنا عند اعتمادها، مثال: كل 50 نقطة = صاروخ شاورما مجاني
+const PEND='tg_izki_pending',MIRROR='tg_izki_db_v1';
+let db={at:0,last:'',customers:{},orders:[]};
+/* يحفظ في مكانين: IndexedDB (السجل الكامل) ونسخة احتياطية مختصرة، ويدمجهما عند الفتح */
+function idb(){return new Promise((ok,no)=>{const r=indexedDB.open('turkish-garden-izki',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
+async function idbRun(mode,fn){const d=await idb();try{return await new Promise((ok,no)=>{const t=d.transaction('kv',mode),q=fn(t.objectStore('kv'));t.oncomplete=()=>ok(q.result);t.onerror=t.onabort=()=>no(t.error)})}finally{d.close()}}
+function saveDB(){db.at=Date.now();try{localStorage.setItem(MIRROR,JSON.stringify({...db,orders:db.orders.slice(0,40)}))}catch(e){}return idbRun('readwrite',st=>st.put(db,'db')).catch(()=>{})}
+async function loadDB(){let a=null,b=null;try{b=JSON.parse(localStorage.getItem(MIRROR))}catch(e){}try{a=await idbRun('readonly',st=>st.get('db'))}catch(e){}
+ const [n,o]=(a?.at||0)>=(b?.at||0)?[a,b]:[b,a];
+ if(n){const seen=new Set(n.orders.map(x=>x.no));db={...n,customers:{...(o?.customers||{}),...n.customers},orders:[...n.orders,...(o?.orders||[]).filter(x=>!seen.has(x.no))].sort((x,y)=>y.at-x.at)};if(!a||!b||a.at!==b.at)saveDB()}
+ const c=db.customers[db.last];if(c){for(const f of ['customerPhone','deliveryPhone'])if(!$(f).value)$(f).value=db.last;if(!$('customerName').value)$('customerName').value=c.name||''}
+ showPoints();showEarn();checkPending()}
+function phoneKey(p){let d=String(p||'').replace(/[٠-٩]/g,x=>'٠١٢٣٤٥٦٧٨٩'.indexOf(x)).replace(/\D/g,'').replace(/^00/,'');if(d.length===11&&d.startsWith('968'))d=d.slice(3);return d.length>=8?d:''}
+function earned(sum){return Math.floor(sum*POINTS_PER_RIAL+1e-6)}
+function balance(k){return db.customers[k]?.points||0}
+function newNo(){return 'IZ-'+Date.now().toString(36).slice(-6).toUpperCase()}
+function getPending(){try{return JSON.parse(localStorage.getItem(PEND))}catch(e){return null}}
+function rate(){return POINTS_PER_RIAL===1?'نقطة عن كل ريال':POINTS_PER_RIAL+' نقاط عن كل ريال'}
+function showPoints(){const c=db.customers[db.last];$('ptBig').textContent=c?c.points:'★';$('ptTitle').textContent=c?(c.name?`${c.name}، رصيدك ${c.points} نقطة`:`رصيدك ${c.points} نقطة`):'نقاط الولاء';$('ptSub').textContent=REWARD_TEXT||(c?'تزيد مع كل طلب برقم هاتفك':`اكسب ${rate()} عند كتابة رقم هاتفك`)}
+function showEarn(){const p=stats().sum,n=earned(p),k=phoneKey($(orderType==='delivery'?'deliveryPhone':'customerPhone').value);$('earnLine').textContent=!n?`⭐ اكسب ${rate()}`:k?`⭐ تكسب من هذا الطلب ${n} نقطة، ورصيدك يصبح ${balance(k)+n}`:`⭐ اكتب رقم هاتفك لتكسب ${n} نقطة من هذا الطلب`}
+function itemsText(o){return o.items.map(i=>`${i.name}${i.opt?' - '+i.opt:''}${i.qty>1?' ×'+i.qty:''}`).join('، ')}
+function openAccount(){const c=db.customers[db.last],os=db.orders.filter(o=>o.phone===db.last).slice(0,20),d=$('accDlg');
+ d.innerHTML=`<h3>حسابي ونقاطي</h3><p>${c?`رصيد الرقم <span dir="ltr">${safe(db.last)}</span>: <b class="shine">${c.points} نقطة</b>.`:'لا يوجد طلب محفوظ بعد. اكتب رقم هاتفك مع أول طلب لتبدأ نقاطك.'} ${safe(REWARD_TEXT)} يعتمد الفرع النقاط بعد تأكيد الطلب.</p>${os.map(o=>`<div class="ord"><div><span>${safe(o.no)} • ${new Date(o.at).toLocaleDateString('ar-OM')}</span><b>${fmt(o.sum)}${o.pts?` • +${o.pts}`:''}</b></div><small>${safe(itemsText(o))}</small><button class="lbtn" data-again="${safe(o.no)}">اطلب نفس الطلب</button></div>`).join('')}<div class="dbtns"><button class="lbtn gold" data-x>إغلاق</button>${db.orders.length?'<button class="lbtn red" data-wipe>حذف بياناتي</button>':''}</div>`;
+ d.querySelector('[data-x]').onclick=()=>d.close();
+ d.querySelectorAll('[data-again]').forEach(b=>b.onclick=()=>{d.close();reorder(db.orders.find(o=>o.no===b.dataset.again))});
+ const w=d.querySelector('[data-wipe]');if(w)w.onclick=async()=>{if(!confirm('سيتم حذف نقاطك وطلباتك المحفوظة من هذا الهاتف نهائيًا. هل تريد المتابعة؟'))return;db={at:0,last:'',customers:{},orders:[]};localStorage.removeItem(PEND);for(const f of ['customerPhone','deliveryPhone','customerName'])$(f).value='';await saveDB();d.close();showPoints();showEarn()};
+ d.showModal()}
+function reorder(o){let miss=0;cart={};o.items.forEach(i=>{const x=MENU.find(m=>m.name===i.name),op=x?.options?.find(v=>v[0]===i.opt);if(!x||(x.options&&!op))return miss++;cart[lineKey(x.id,i.opt)]={id:x.id,opt:i.opt,price:x.options?op[1]:x.price,qty:i.qty}});save();renderCart();renderMenu();openCart();if(miss)toast('بعض الأصناف لم تعد في القائمة')}
+/* لا تُحسب النقاط إلا بعد أن يؤكد العميل أنه أرسل الطلب، ومرة واحدة لكل رقم طلب */
+let asked='';
+function checkPending(){const p=getPending(),d=$('sentDlg');if(!p||d.open||asked===p.no+p.at)return;if(Date.now()-p.at>864e5){localStorage.removeItem(PEND);return}asked=p.no+p.at;
+ d.innerHTML=`<h3>هل أرسلت الطلب في واتساب؟</h3><p>الطلب ${safe(p.no)} بقيمة ${fmt(p.sum)}${p.pts?`. بعد التأكيد تُضاف ${p.pts} نقطة إلى رصيدك`:''}.</p><div class="dbtns"><button class="lbtn gold" data-y>نعم، أرسلته</button><button class="lbtn" data-n>لا، ليس بعد</button></div>`;
+ d.querySelector('[data-n]').onclick=()=>d.close();
+ d.querySelector('[data-y]').onclick=()=>{d.close();const q=getPending();localStorage.removeItem(PEND);if(!q||db.orders.some(o=>o.no===q.no))return;db.orders.unshift(q);if(q.phone){const c=db.customers[q.phone]||{name:'',points:0};c.points+=q.pts;if(q.name)c.name=q.name;db.customers[q.phone]=c;db.last=q.phone}saveDB();navigator.storage?.persist?.().catch(()=>{});cart={};save();renderCart();renderMenu();closeCart();showPoints();toast(q.pts?`شكرًا لك، أُضيفت ${q.pts} نقطة`:'شكرًا لك')};
+ d.showModal()}
 function safe(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function toast(m){$('toast').textContent=m;$('toast').classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').classList.remove('show'),1700)}
 function save(){localStorage.setItem('tg_izki_cart_v2',JSON.stringify(cart))}
@@ -183,10 +231,10 @@ function addLine(id,opt,price){const k=lineKey(id,opt);if(!cart[k])cart[k]={id,o
 function changeQty(k,d){if(!cart[k])return;cart[k].qty+=d;if(cart[k].qty<=0)delete cart[k];save();renderCart()}
 function removeLine(k){delete cart[k];save();renderCart()}
 function stats(){let count=0,sum=0,unknown=0;Object.values(cart).forEach(c=>{count+=c.qty;if(c.price==null)unknown+=c.qty;else sum+=c.qty*c.price});return{count,sum,unknown}}
-function renderCart(){const s=stats();$('headCount').textContent=s.count;$('floatCount').textContent=s.count+' صنف';$('floatTotal').textContent=fmt(s.sum);$('grandTotal').textContent=fmt(s.sum);$('floatCart').hidden=!s.count;const lines=Object.entries(cart);$('cartBody').innerHTML=lines.length?lines.map(([k,c])=>{const x=MENU[c.id];return `<div class="cartLine"><div class="cartTop"><div><h4>${safe(x.name)}${c.opt?' - '+safe(c.opt):''}</h4><small>${c.price==null?'السعر عند الفرع':fmt(c.price)+' للوحدة'}</small></div><b>${c.price==null?'يُؤكد من الفرع':fmt(c.price*c.qty)}</b></div><div class="cartQty"><button data-dec="${encodeURIComponent(k)}">−</button><b>${c.qty}</b><button data-inc="${encodeURIComponent(k)}">+</button><button class="remove" data-remove="${encodeURIComponent(k)}">حذف</button></div></div>`}).join(''):'<div class="empty">السلة فارغة. اختر أصنافك من القائمة.</div>';document.querySelectorAll('[data-dec]').forEach(b=>b.onclick=()=>changeQty(decodeURIComponent(b.dataset.dec),-1));document.querySelectorAll('[data-inc]').forEach(b=>b.onclick=()=>changeQty(decodeURIComponent(b.dataset.inc),1));document.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>removeLine(decodeURIComponent(b.dataset.remove)))}
+function renderCart(){const s=stats();$('headCount').textContent=s.count;$('floatCount').textContent=s.count+' صنف';$('floatTotal').textContent=fmt(s.sum);$('grandTotal').textContent=fmt(s.sum);$('floatCart').hidden=!s.count;$('waFloat').classList.toggle('up',!!s.count);showEarn();const lines=Object.entries(cart);$('cartBody').innerHTML=lines.length?lines.map(([k,c])=>{const x=MENU[c.id];return `<div class="cartLine"><div class="cartTop"><div><h4>${safe(x.name)}${c.opt?' - '+safe(c.opt):''}</h4><small>${c.price==null?'السعر عند الفرع':fmt(c.price)+' للوحدة'}</small></div><b>${c.price==null?'يُؤكد من الفرع':fmt(c.price*c.qty)}</b></div><div class="cartQty"><button data-dec="${encodeURIComponent(k)}">−</button><b>${c.qty}</b><button data-inc="${encodeURIComponent(k)}">+</button><button class="remove" data-remove="${encodeURIComponent(k)}">حذف</button></div></div>`}).join(''):'<div class="empty">السلة فارغة. اختر أصنافك من القائمة.</div>';document.querySelectorAll('[data-dec]').forEach(b=>b.onclick=()=>changeQty(decodeURIComponent(b.dataset.dec),-1));document.querySelectorAll('[data-inc]').forEach(b=>b.onclick=()=>changeQty(decodeURIComponent(b.dataset.inc),1));document.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>removeLine(decodeURIComponent(b.dataset.remove)))}
 function openCart(){$('cartOverlay').classList.add('open');$('sheet').classList.add('open');$('sheet').setAttribute('aria-hidden','false');document.body.classList.add('lock')}
 function closeCart(){$('cartOverlay').classList.remove('open');$('sheet').classList.remove('open');$('sheet').setAttribute('aria-hidden','true');document.body.classList.remove('lock')}
-function setOrderType(t){orderType=t;document.querySelectorAll('[data-type]').forEach(b=>b.classList.toggle('active',b.dataset.type===t));const delivery=t==='delivery';$('deliveryBox').classList.toggle('show',delivery);$('pickupPhoneWrap').style.display=delivery?'none':'block';$('deliveryPhone').required=delivery;$('deliveryPhone').setAttribute('aria-required',delivery?'true':'false');if(!delivery)$('deliveryPhone').classList.remove('invalid')}
+function setOrderType(t){orderType=t;document.querySelectorAll('[data-type]').forEach(b=>b.classList.toggle('active',b.dataset.type===t));showEarn();const delivery=t==='delivery';$('deliveryBox').classList.toggle('show',delivery);$('pickupPhoneWrap').style.display=delivery?'none':'block';$('deliveryPhone').required=delivery;$('deliveryPhone').setAttribute('aria-required',delivery?'true':'false');if(!delivery)$('deliveryPhone').classList.remove('invalid')}
 function setPayment(p){payment=p;document.querySelectorAll('[data-pay]').forEach(b=>b.classList.toggle('active',b.dataset.pay===p));$('transferBox').classList.toggle('show',p==='transfer')}
 function copyBank(){const done=()=>toast('تم نسخ رقم التحويل');if(navigator.clipboard?.writeText)navigator.clipboard.writeText(BANK).then(done).catch(()=>prompt('رقم التحويل',BANK));else prompt('رقم التحويل',BANK)}
 function locate(){if(!navigator.geolocation){locFailed=true;$('locStatus').textContent='المتصفح لا يدعم تحديد الموقع. أرسل الطلب ثم شارك موقعك داخل واتساب.';return}$('locStatus').textContent='جارٍ تحديد موقعك...';navigator.geolocation.getCurrentPosition(p=>{coords={lat:p.coords.latitude,lon:p.coords.longitude};locFailed=false;$('locStatus').textContent='تم إرفاق الموقع. سيحدد الفرع قيمة التوصيل بعد مراجعته.'},()=>{locFailed=true;$('locStatus').textContent='تعذر تحديد الموقع. أرسل الطلب ثم شارك موقعك داخل واتساب.'},{enableHighAccuracy:true,timeout:10000,maximumAge:60000})}
@@ -197,7 +245,7 @@ function prepareOrderLink(e){
  const name=$('customerName').value.trim();
  const phone=orderType==='delivery'?$('deliveryPhone').value.trim():$('customerPhone').value.trim();
  const note=$('orderNote').value.trim();
- if(orderType==='delivery'&&!phone){e.preventDefault();$('deliveryPhone').classList.add('invalid');$('deliveryPhone').focus();return toast('رقم الهاتف إلزامي للتوصيل')}
+ if(orderType==='delivery'&&!phoneKey(phone)){e.preventDefault();$('deliveryPhone').classList.add('invalid');$('deliveryPhone').focus();return toast(phone?'اكتب رقم هاتف صحيح للتوصيل':'رقم الهاتف إلزامي للتوصيل')}
  $('deliveryPhone').classList.remove('invalid');
  if(orderType==='delivery'&&!coords&&!locFailed){e.preventDefault();return toast('أرفق موقعك للتوصيل')}
  const lines=['⚠️ *هذا الطلب خاص بالحديقة التركية – فرع إزكي فقط*','','🧾 *طلب جديد*',''];
@@ -213,6 +261,11 @@ function prepareOrderLink(e){
  if(name)lines.push(`👤 الاسم: ${name}`);
  if(phone)lines.push(`📞 رقم العميل: ${phone}`);
  if(note)lines.push(`📝 ملاحظة: ${note}`);
+ const key=phoneKey(phone),pts=key?earned(s.sum):0,old=getPending();
+ const pend={no:old?.no||newNo(),at:Date.now(),phone:key,name,sum:s.sum,pts,type:orderType,items:Object.values(cart).map(c=>({name:MENU[c.id].name,opt:c.opt,qty:c.qty,price:c.price}))};
+ localStorage.setItem(PEND,JSON.stringify(pend));
+ lines.splice(3,0,`🔖 رقم الطلب: ${pend.no}`);
+ if(pts)lines.push(`⭐ نقاط هذا الطلب: +${pts} — الرصيد بعده ${balance(key)+pts}`);
  lines.push('','📌 الطلب موجه إلى فرع إزكي فقط.');
  counterUp('orders');
  counterUp(orderType==='delivery'?'delivery-orders':'pickup-orders');
@@ -224,11 +277,15 @@ $('search').addEventListener('input',()=>{expanded=null;renderMenu()});$('openCa
 renderCats();renderMenu();renderCart();setOrderType('pickup');setPayment('cash');trackVisit();
 setTimeout(()=>$('intro').classList.add('out'),2100);setTimeout(()=>$('intro')?.remove(),2800);
 
+$('accBtn').onclick=openAccount;
+for(const f of ['customerPhone','deliveryPhone'])$(f).addEventListener('input',showEarn);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkPending()});addEventListener('pageshow',e=>{if(e.persisted)checkPending()});addEventListener('focus',checkPending);
+loadDB();
 /* اللمسات المشتركة مع بقية التطبيقات: لون أسبوعي، تحية، وميض الأزرار، تثبيت، مشاركة، عمل دون إنترنت */
 const GLOWS=['#0f6b62','#7a2a24','#6b5310','#1c4f86','#5a2f7a','#2f6b2a','#8a4312'];
 document.documentElement.style.setProperty('--glow',GLOWS[Math.floor(Date.now()/6048e5)%GLOWS.length]);
 {const h=new Date().getHours();$('introHi').textContent=(h>=4&&h<12?'صباح الخير':'مساء الخير')+'، حيّاكم الله'}
-document.addEventListener('pointerdown',e=>{const b=e.target.closest('.primary,.ghost,.chip,.addBtn,.choice,.seg,.send,.floatCart,.appCard button,.dishMain');if(!b)return;const r=b.getBoundingClientRect(),d=Math.min(Math.max(r.width,r.height),160),f=document.createElement('i');f.className='flash';f.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.appendChild(f);setTimeout(()=>f.remove(),600)});
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('.primary,.ghost,.chip,.addBtn,.choice,.seg,.send,.floatCart,.appCard button,.dishMain,.lbtn');if(!b)return;const r=b.getBoundingClientRect(),d=Math.min(Math.max(r.width,r.height),160),f=document.createElement('i');f.className='flash';f.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.appendChild(f);setTimeout(()=>f.remove(),600)});
 let installEvt=null;
 if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)$('installBtn').hidden=true;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e});
