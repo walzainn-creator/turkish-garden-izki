@@ -1,58 +1,241 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#092d36">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#040807">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="حديقة إزكي">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800;900&display=swap" media="print" onload="this.media='all'">
+<meta name="description" content="الحديقة التركية - فرع إزكي | المنيو والطلب عبر واتساب">
 <title>الحديقة التركية - فرع إزكي</title>
 <style>
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%}
-body{
-  min-height:100vh;display:flex;align-items:center;justify-content:center;
-  padding:24px;background:radial-gradient(circle at top,#124d56,#082a32 48%,#051b21);
-  color:#fff;font-family:Tahoma,Arial,sans-serif;user-select:none;
-}
-.card{
-  width:min(620px,100%);text-align:center;padding:48px 28px;
-  border:1px solid rgba(255,255,255,.18);border-radius:28px;
-  background:rgba(255,255,255,.09);
-  box-shadow:0 20px 60px rgba(0,0,0,.28);
-  backdrop-filter:blur(10px);
-}
-.icon{
-  width:82px;height:82px;margin:0 auto 24px;border-radius:50%;
-  display:grid;place-items:center;font-size:40px;
-  background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.2);
-}
-h1{margin:0 0 18px;font-size:clamp(28px,6vw,42px)}
-.message{margin:0 auto;max-width:520px;line-height:2;font-size:clamp(17px,4vw,21px)}
-.notice{
-  margin-top:28px;padding:14px 18px;border-radius:14px;
-  background:rgba(0,0,0,.15);font-size:15px;opacity:.9
-}
-.footer{margin-top:30px;font-size:14px;opacity:.75}
+:root{--bg:#040807;--glow:#0f6b62;--teal:#21b6a8;--teal2:#7bddcf;--deep:#0c3a3f;--gold:#d4af37;--gold2:#f3dc8a;--glass:rgba(255,255,255,.055);--glass2:rgba(255,255,255,.09);--line:rgba(255,255,255,.12);--line2:rgba(212,175,55,.32);--ink:#f2f7f6;--muted:#a9bcb9;--green:#1b8a55;--danger:#ff9d8f;--font:'Tajawal','Segoe UI',Tahoma,Arial,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent} html{scroll-behavior:smooth;background:var(--bg)} body{margin:0;color:var(--ink);font-family:var(--font);line-height:1.5;padding-bottom:calc(100px + env(safe-area-inset-bottom))} body.lock{overflow:hidden}
+button,input,textarea{font:inherit;color:inherit} button{cursor:pointer} a{color:inherit;text-decoration:none} .wrap{width:min(1120px,94%);margin:auto} [hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.bgfx{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(900px 600px at 85% -10%,color-mix(in srgb,var(--glow) 60%,transparent),transparent 62%),radial-gradient(700px 520px at -10% 110%,color-mix(in srgb,var(--glow) 40%,transparent),transparent 60%),var(--bg)}
+.bgfx:after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);background-size:38px 38px}
+/* splash */
+.intro{position:fixed;inset:0;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#0d3b3c,#040807 70%);transition:opacity .55s;text-align:center;padding:24px} .intro.out{opacity:0;pointer-events:none}
+.introCard{margin-top:-90px;animation:rise .8s cubic-bezier(.2,1.2,.4,1) both} .introCard img{width:112px;height:112px;border-radius:30px;border:1px solid var(--line2);box-shadow:0 18px 50px rgba(0,0,0,.55)}
+.introHi{margin:20px 0 2px;color:var(--teal2);font-size:17px;font-weight:700} .shine{background:linear-gradient(90deg,#9c7c1e,#f3dc8a,#d4af37,#fff6d0,#9c7c1e);background-size:250% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 2.8s linear infinite} .intro h1{margin:0;font-size:38px;font-weight:900;line-height:1.35} .intro p{margin:4px 0 0;font-size:17px;color:#dcebe8}
+.introSig{position:absolute;bottom:calc(34px + env(safe-area-inset-bottom));left:0;right:0;direction:ltr} .introSig small{display:block;font-size:10px;letter-spacing:.42em;color:var(--muted);margin-bottom:4px;padding-left:.42em} .introSig b{font-size:20px;letter-spacing:.18em;font-weight:900} .introSig i{display:block;width:120px;height:1px;margin:9px auto 0;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+@keyframes shine{to{background-position:-250% center}} @keyframes rise{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
+/* press flash */
+.flash{position:absolute;border-radius:50%;transform:scale(0);background:radial-gradient(circle,rgba(243,220,138,.5),rgba(243,220,138,0) 70%);animation:fl .55s ease-out;pointer-events:none} @keyframes fl{to{transform:scale(4);opacity:0}}
+/* header */
+.topbar{position:sticky;top:0;z-index:60;background:rgba(4,8,7,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(212,175,55,.16)} .nav{height:64px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;line-height:1.3} .brandMark{width:42px;height:42px;border-radius:13px;border:1px solid var(--line2);display:block} .brand small{display:block;color:var(--gold2);font-size:12px;font-weight:700}
+.navActions{display:flex;gap:7px} .navBtn{border:1px solid var(--line);background:var(--glass2);border-radius:13px;min-height:44px;padding:9px 13px;font-weight:800;display:inline-flex;align-items:center;gap:6px;white-space:nowrap} .cartBtn{border-color:var(--line2);background:linear-gradient(135deg,#17655f,var(--deep))} .cartBtn b{background:var(--gold2);color:#2a1a05;border-radius:99px;padding:1px 8px;font-size:12px}
+.cartJump{animation:jump .45s ease} .cartMilestone{animation:mile .7s ease} @keyframes jump{40%{transform:translateY(-4px) scale(1.06)}} @keyframes mile{25%{transform:scale(1.12) rotate(-3deg)}60%{transform:scale(1.12) rotate(3deg)}}
+/* hero */
+.hero{padding:16px 0 8px} .heroCard{border-radius:26px;background:linear-gradient(135deg,rgba(23,101,95,.75),rgba(8,43,48,.72) 60%,rgba(212,175,55,.16));border:1px solid var(--line2);padding:clamp(24px,6vw,54px);position:relative;overflow:hidden;box-shadow:0 18px 44px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.1)}
+.heroContent{position:relative;z-index:2;max-width:770px} .branchBadge{display:inline-flex;gap:7px;align-items:center;border:1px solid var(--line2);background:rgba(212,175,55,.12);color:var(--gold2);padding:6px 12px;border-radius:99px;font-size:13px;font-weight:800}
+.hero h1{font-size:clamp(33px,7vw,62px);line-height:1.2;margin:14px 0 10px;font-weight:900} .hero h1 span{color:var(--teal2)} .hero p{margin:0;color:#d8e7e4;line-height:1.8;max-width:680px;font-size:15px} .heroBtns{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px} .primary,.ghost{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;border-radius:14px;padding:12px 18px;min-height:46px;font-weight:800} .primary{background:linear-gradient(135deg,#f3dc8a,#c9a02c 60%,#a8851f);color:#2a1a05;box-shadow:0 8px 22px rgba(212,175,55,.22)} .ghost{border:1px solid var(--line);background:var(--glass2)}
+.infoStrip{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:11px} .infoCard,.dish,.notice,.appCard,.cartLine,.empty{background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.04));border:1px solid var(--line);box-shadow:0 6px 18px rgba(0,0,0,.26),inset 0 1px 0 rgba(255,255,255,.06)} .infoCard{border-radius:17px;padding:12px 14px;font-weight:800} .infoCard b{display:block;color:var(--muted);font-size:12.5px;font-weight:700;margin-bottom:3px}
+.copyMini{border:1px solid var(--line2);background:rgba(212,175,55,.13);color:var(--gold2);border-radius:9px;padding:5px 12px;font-weight:800;font-size:13px;margin-inline-start:9px}
+.notice{margin:11px 0 0;border-color:var(--line2);border-radius:17px;padding:12px 15px;line-height:1.75;font-size:14px} .notice b{color:var(--gold2)}
+.appCard{display:flex;align-items:center;gap:9px;margin-top:11px;border-radius:17px;padding:11px 14px} .appCard span{flex:1;font-size:14px;font-weight:700} .appCard button{position:relative;overflow:hidden;border:1px solid var(--line);background:var(--glass2);border-radius:12px;min-height:42px;padding:8px 14px;font-weight:800;font-size:14px;white-space:nowrap} .appCard #installBtn{border-color:var(--line2);color:var(--gold2)}
+/* menu */
+.menu{padding:18px 0 28px} .sectionHead{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:8px} .sectionHead h2{margin:0;font-size:clamp(27px,5vw,38px);font-weight:900;line-height:1.3} .sectionHead p{margin:2px 0 0;color:var(--muted);font-size:14px} .countBadge{background:rgba(33,182,168,.14);color:var(--teal2);border:1px solid rgba(123,221,207,.3);border-radius:99px;padding:5px 11px;font-size:13px;font-weight:800;white-space:nowrap}
+.tools{position:sticky;top:65px;z-index:45;background:rgba(4,8,7,.93);margin:0 -3.2%;padding:9px 3.2% 9px;border-bottom:1px solid rgba(255,255,255,.06)} .searchWrap{position:relative} .search{width:100%;border:1px solid var(--line);background:var(--glass2);border-radius:15px;padding:12px 43px 12px 13px;outline:none;font-size:16px} .search:focus,.field:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,175,55,.14)} ::placeholder{color:#93a6a3;opacity:1} .searchIcon{position:absolute;right:15px;top:50%;transform:translateY(-50%);color:var(--gold2)} .chips{display:flex;gap:7px;overflow:auto;padding:9px 1px 1px;scrollbar-width:none} .chips::-webkit-scrollbar{display:none} .chip{flex:none;position:relative;overflow:hidden;white-space:nowrap;border:1px solid var(--line);background:var(--glass);border-radius:99px;padding:9px 14px;font-weight:700;font-size:14px;color:#dbe8e5} .chip.active{background:linear-gradient(135deg,#17655f,var(--deep));border-color:var(--line2);color:var(--gold2)}
+.menuList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start;margin-top:10px} .dish{border-radius:18px;overflow:hidden} .dish.expanded{border-color:var(--line2)} .dishMain{position:relative;overflow:hidden;padding:14px;display:grid;grid-template-columns:46px 1fr auto;gap:11px;align-items:center;cursor:pointer;user-select:none} .dishIcon{width:46px;height:46px;border-radius:14px;background:linear-gradient(145deg,rgba(23,101,95,.7),rgba(12,58,63,.7));border:1px solid var(--line2);display:grid;place-items:center;font-size:22px} .dishName{font-weight:800;line-height:1.4;font-size:16px} .dishMeta{font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.5} .dishSide{text-align:left;min-width:98px} .dishPrice{display:block;font-weight:900;color:var(--gold2);margin-bottom:6px;white-space:nowrap} .addBtn{position:relative;overflow:hidden;border:1px solid var(--line2);background:linear-gradient(135deg,#17655f,var(--deep));color:#fff;border-radius:12px;min-height:40px;padding:7px 13px;font-weight:800;font-size:14px}
+.choicePanel{display:none;border-top:1px solid var(--line);background:rgba(0,0,0,.24);padding:11px 13px 13px} .dish.expanded .choicePanel{display:block} .choiceTop{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px} .choiceTop b{font-size:12.5px;color:var(--muted);font-weight:700} .hideChoices{border:0;background:transparent;color:var(--gold2);font-weight:800;font-size:13px;white-space:nowrap;padding:8px 0} .choiceGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px} .choice{position:relative;overflow:hidden;border:1px solid var(--line);background:var(--glass2);border-radius:12px;min-height:46px;padding:9px 11px;display:flex;justify-content:space-between;gap:7px;align-items:center;text-align:right;transition:transform .12s} .choice:active,.addBtn:active,.navBtn:active,.send:active{transform:scale(.97)} .choice span{font-weight:800;font-size:14px} .choiceSide{display:flex!important;align-items:center;gap:6px;flex:0 0 auto} .choice b{color:var(--gold2);font-size:14px;white-space:nowrap} .choiceQty,.inlineQty{font-style:normal;background:var(--gold2);color:#2a1a05;border-radius:999px;min-width:25px;height:23px;padding:0 7px;display:inline-grid;place-items:center;font-size:12px;font-weight:900} .inlineQty{margin-inline-start:4px} .dishHasQty{color:var(--teal2);font-weight:800}
+.empty{grid-column:1/-1;text-align:center;padding:34px;border-radius:18px;color:var(--muted)}
+/* cart */
+.floatCart{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:70;width:min(600px,94%);border:1px solid var(--line2);border-radius:18px;padding:14px 16px;background:linear-gradient(135deg,#17655f,#0a3035);color:white;box-shadow:0 14px 40px rgba(0,0,0,.6);display:flex;justify-content:space-between;align-items:center;font-weight:800;overflow:hidden} .floatCart strong{color:var(--gold2);font-size:18px}
+.cartOverlay{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:90;display:none} .cartOverlay.open{display:block} .sheet{position:fixed;right:0;top:0;bottom:0;width:min(540px,100%);z-index:91;background:#0a1413;border:1px solid var(--line2);transform:translateX(105%);visibility:hidden;transition:transform .22s,visibility .22s;display:flex;flex-direction:column} .sheet.open{transform:none;visibility:visible} .sheetHead{padding:12px 15px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between} .sheetHead strong{font-size:20px} .closeCart{border:1px solid var(--line);background:var(--glass2);border-radius:12px;min-height:42px;padding:8px 13px;font-weight:800}
+.sheetScroll{overflow:auto;flex:1;overscroll-behavior:contain} .sheetBody{padding:13px} .cartLine{border-radius:14px;padding:11px;margin-bottom:8px} .cartTop{display:flex;justify-content:space-between;gap:10px} .cartTop>b{color:var(--gold2);white-space:nowrap} .cartTop h4{margin:0 0 2px;font-size:15px} .cartTop small{color:var(--muted);font-size:13px} .cartQty{display:flex;align-items:center;gap:9px;margin-top:8px} .cartQty button{width:40px;height:40px;border:1px solid var(--line);background:var(--glass2);border-radius:11px;font-weight:900;font-size:17px} .cartQty .remove{width:auto;padding:0 14px;margin-inline-start:auto;color:var(--danger);border-color:rgba(255,157,143,.35);background:rgba(255,120,100,.1);font-size:14px}
+.checkout{border-top:1px solid var(--line);padding:12px 13px} .sheetFoot{border-top:1px solid var(--line2);background:#0c1a19;padding:11px 13px calc(11px + env(safe-area-inset-bottom))} .total{display:flex;justify-content:space-between;align-items:center;font-weight:800;margin-bottom:8px} .total strong{font-size:22px;color:var(--gold2)} .fields{display:grid;gap:8px} .field{width:100%;border:1px solid var(--line);background:var(--glass2);border-radius:12px;padding:11px;outline:none;font-size:16px} .segments{display:grid;grid-template-columns:1fr 1fr;gap:7px} .seg{position:relative;overflow:hidden;border:1px solid var(--line);background:var(--glass);border-radius:12px;min-height:46px;padding:10px;font-weight:800} .seg.active{border-color:var(--gold);background:linear-gradient(135deg,#17655f,var(--deep));color:var(--gold2)} .deliveryBox,.transferBox{display:none;border:1px solid var(--line2);background:rgba(212,175,55,.06);border-radius:12px;padding:11px} .deliveryBox.show,.transferBox.show{display:block} .deliveryPhoneLabel{display:block;font-size:14px;font-weight:800;margin-bottom:7px}.deliveryPhoneLabel strong{color:var(--danger)}.deliveryPhone{margin-bottom:8px}.locBtn{border:0;background:var(--green);color:white;border-radius:11px;min-height:44px;padding:9px 14px;font-weight:800} .locStatus{margin-top:7px;font-size:13px;line-height:1.6;color:var(--muted)} .send{position:relative;overflow:hidden;display:block;width:100%;border-radius:14px;padding:13px;background:linear-gradient(135deg,#1f9d61,#146c43);color:white;font-weight:900;font-size:17px;text-align:center} .hint{font-size:12.5px;line-height:1.7;color:var(--muted);margin-top:9px}
+.field.invalid{border-color:var(--danger)!important;box-shadow:0 0 0 3px rgba(255,157,143,.18)!important}
+.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translate(-50%,14px);opacity:0;pointer-events:none;z-index:150;background:#12302f;border:1px solid var(--line2);color:white;padding:10px 16px;border-radius:18px;transition:.18s;max-width:92%;width:max-content;text-align:center;font-weight:700;font-size:14px} .toast.show{opacity:1;transform:translate(-50%,0)}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:22px 0 12px} .sig{direction:ltr;margin-top:14px} .sig small{display:block;font-size:10px;letter-spacing:.4em;padding-left:.4em} .sig b{font-size:17px;letter-spacing:.16em;font-weight:900}
+@media(max-width:760px){.infoStrip{grid-template-columns:1fr 1fr}.infoCard:last-child{grid-column:1/-1}.menuList{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.heroCard{border-radius:23px;padding:23px 19px}.dishMain{padding:12px;gap:10px}.sheet{top:auto;bottom:0;height:min(94dvh,820px);border-radius:22px 22px 0 0;transform:translateY(105%)}.sheet.open{transform:none}}
+@media(max-width:400px){.choiceGrid{grid-template-columns:minmax(0,1fr)}.navBtn{padding:9px 10px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
-<main class="card" aria-label="الخدمة متوقفة مؤقتًا">
-  <div class="icon">🌷</div>
-  <h1>نعتذر منكم</h1>
-  <p class="message">
-    هذا الرابط غير فعال حاليًا، وتم إيقاف الخدمة مؤقتًا.
-    <br>
-    نعتذر عن أي إزعاج، ونشكركم على تفهّمكم وصبركم.
-  </p>
-  <div class="notice">سيتم تفعيل الرابط من جديد قريبًا بإذن الله.</div>
-  <div class="footer">الحديقة التركية – فرع إزكي</div>
+<div class="bgfx"></div>
+<div class="intro" id="intro"><div class="introCard"><img src="./icon-192.png" alt=""><div class="introHi" id="introHi">حيّاكم الله</div><h1 class="shine">الحديقة التركية</h1><p>فرع إزكي</p></div><div class="introSig"><small>DESIGNED BY</small><b class="shine">WAIL ELZAIN</b><i></i></div></div>
+
+<header class="topbar"><div class="wrap nav">
+  <div class="brand"><img class="brandMark" src="./icon-192.png" alt=""><div>الحديقة التركية<small>فرع إزكي فقط</small></div></div>
+  <div class="navActions"><a class="navBtn callText" href="tel:+96872304488">اتصال</a><button class="navBtn cartBtn" id="openCart">السلة <b id="headCount">0</b></button></div>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div class="heroCard"><div class="heroContent">
+    <span class="branchBadge">📍 الطلب من فرع إزكي فقط</span>
+    <h1>اطلب بسهولة،<br><span>والتفاصيل واضحة.</span></h1>
+    <p>اختر القسم والصنف، حدّد النوع أو الحجم عند الحاجة، ثم راجع طلبك وأرسله مباشرة عبر واتساب فرع إزكي.</p>
+    <div class="heroBtns"><a class="primary" href="#menu">عرض القائمة</a><a class="ghost" href="https://wa.me/96872304488" target="_blank" rel="noopener">واتساب الفرع</a></div>
+  </div></div>
+
+  <div class="infoStrip">
+    <div class="infoCard"><b>الفرع</b><span>إزكي</span></div>
+    <div class="infoCard"><b>اتصال وواتساب</b><a dir="ltr" href="tel:+96872304488">7230 4488</a></div>
+    <div class="infoCard"><b>رقم التحويل</b><span dir="ltr">72663955</span><button class="copyMini" id="copyBank">نسخ</button></div>
+  </div>
+  <div class="notice">⚠️ <b>تنبيه:</b> هذا الموقع مخصص للطلب من <b>فرع إزكي فقط</b>. في طلب التوصيل يتم إرفاق الموقع، ثم سيتم النظر في الموقع وتحديد قيمة التوصيل من قِبل الفرع.</div>
+  <div class="appCard"><span>التطبيق على هاتفك</span><button id="installBtn">تثبيت</button><button id="shareBtn">مشاركة</button></div>
+</div></section>
+
+<main class="wrap menu" id="menu">
+  <div class="sectionHead"><div><h2>القائمة</h2><p>اختر قسمًا أو ابحث عن الصنف المطلوب.</p></div><span class="countBadge" id="menuCount"></span></div>
+  <div class="tools"><div class="searchWrap"><span class="searchIcon">⌕</span><input class="search" id="search" placeholder="ابحث عن صنف..." autocomplete="off"></div><div class="chips" id="chips"></div></div>
+  <div class="menuList" id="menuList"></div>
 </main>
+
+<footer><div class="wrap">الحديقة التركية — فرع إزكي<div class="sig"><small>DESIGNED BY</small><b class="shine">WAIL ELZAIN</b></div></div></footer>
+
+<button class="floatCart" id="floatCart" hidden><span>عرض الطلب • <span id="floatCount">0</span></span><strong id="floatTotal">0.000 ر.ع</strong></button>
+<div class="cartOverlay" id="cartOverlay"></div>
+<aside class="sheet" id="sheet" aria-hidden="true">
+  <div class="sheetHead"><strong>طلب فرع إزكي</strong><button class="closeCart" id="closeCart">إغلاق ✕</button></div>
+  <div class="sheetScroll"><div class="sheetBody" id="cartBody"></div>
+  <div class="checkout">
+    <div class="fields">
+      <div class="segments"><button class="seg active" data-type="pickup">🏪 استلام من الفرع</button><button class="seg" data-type="delivery">🚗 توصيل</button></div>
+      <div class="deliveryBox" id="deliveryBox">
+        <label class="deliveryPhoneLabel" for="deliveryPhone">📞 رقم الهاتف للتوصيل <strong>* إلزامي</strong></label>
+        <input class="field deliveryPhone" id="deliveryPhone" inputmode="tel" autocomplete="tel" required aria-required="true" placeholder="أدخل رقم الهاتف للتوصيل">
+        <button class="locBtn" id="locateBtn">📍 إرفاق موقعي</button>
+        <div class="locStatus" id="locStatus">سيتم النظر في الموقع وتحديد قيمة التوصيل من قِبل الفرع.</div>
+      </div>
+      <div class="segments"><button class="seg active" data-pay="cash">💵 كاش</button><button class="seg" data-pay="transfer">🏦 تحويل</button></div>
+      <div class="transferBox" id="transferBox"><b>رقم التحويل:</b> <span dir="ltr">72663955</span> <button class="copyMini" id="copyBankCart">نسخ</button></div>
+      <input class="field" id="customerName" placeholder="الاسم (اختياري)">
+      <div id="pickupPhoneWrap"><input class="field" id="customerPhone" inputmode="tel" autocomplete="tel" placeholder="رقم الهاتف (اختياري للاستلام)"></div>
+      <textarea class="field" id="orderNote" rows="2" placeholder="ملاحظة عامة على الطلب (اختياري)"></textarea>
+    </div>
+    <div class="hint">الإجمالي المعروض لقيمة الأصناف المسعّرة فقط. أي صنف يظهر «السعر عند الفرع» يتم تأكيد قيمته من الفرع، ورسوم التوصيل يحددها الفرع بعد مراجعة الموقع.</div>
+  </div></div>
+  <div class="sheetFoot">
+    <div class="total"><span>قيمة الأصناف</span><strong id="grandTotal">0.000 ر.ع</strong></div>
+    <a class="send" id="sendOrder" href="https://api.whatsapp.com/send?phone=96872304488" rel="noopener">إرسال الطلب عبر واتساب</a>
+  </div>
+</aside>
+<div class="toast" id="toast"></div>
+
 <script>
-document.addEventListener('contextmenu',e=>e.preventDefault());
-document.addEventListener('keydown',e=>{
-  if(e.key==='F12' ||
-     (e.ctrlKey && ['u','s','c','x','a'].includes(e.key.toLowerCase())) ||
-     (e.ctrlKey && e.shiftKey && ['i','j','c'].includes(e.key.toLowerCase()))) e.preventDefault();
-});
+const WA='96872304488',BANK='72663955';
+const COUNTER_NS='turkish-garden-izki-wz-l5k383u4';
+const COUNTER_BASE='https://api.counterapi.dev/v1/';
+const CAT_ICON={'الشاورما':'🌯','بوكسات الشاورما':'📦','صحون الشاورما':'🍽️','البيتزا':'🍕','الكريسبي':'🍗','الصواريخ':'🚀','الفطائر':'🥙','البرجر':'🍔','الفرايز':'🍟','المشاوي':'🔥','العصائر والمشروبات':'🥤','المقبلات':'🥗'};
+const MENU=[
+ {cat:'الشاورما',name:'سندويتش شاورما',options:[['دجاج',.400],['لحم',.500],['مكس',.400]]},
+ {cat:'الشاورما',name:'صاروخ شاورما',options:[['دجاج',.800],['لحم',1.200],['مكس',1.000]]},
+ {cat:'الشاورما',name:'صاروخ خاص',options:[['دجاج',1.000],['لحم',1.200],['مكس',1.200]]},
+ {cat:'الشاورما',name:'برجر شاورما',options:[['دجاج',.600],['لحم',.800],['مكس',.700]]},
+ {cat:'الشاورما',name:'جامبو شاورما',options:[['دجاج',.700],['لحم',.900],['مكس',.800]]},
+ {cat:'الشاورما',name:'الاسكندر',options:[['دجاج',1.200],['لحم',1.700],['مكس',1.500]]},
+ {cat:'بوكسات الشاورما',name:'بوكس الشاورما قطع',options:[['صغير - دجاج',1.300],['صغير - لحم',1.800],['صغير - مكس',2.500],['متوسط - دجاج',3.000],['متوسط - لحم',4.500],['متوسط - مكس',4.000],['كبير - دجاج',4.000],['كبير - لحم',5.500],['كبير - مكس',5.000],['عائلي - دجاج',5.000],['عائلي - لحم',6.500],['عائلي - مكس',6.000],['عائلي XL - دجاج',6.000],['عائلي XL - لحم',7.500],['عائلي XL - مكس',7.000]]},
+ {cat:'صحون الشاورما',name:'صحون الشاورما',options:[['صغير - دجاج',1.500],['صغير - لحم',2.000],['صغير - مكس',2.000],['متوسط - دجاج',2.000],['متوسط - لحم',2.500],['متوسط - مكس',2.500],['كبير - دجاج',3.000],['كبير - لحم',3.500],['كبير - مكس',3.500],['عائلي - دجاج',4.000],['عائلي - لحم',5.000],['عائلي - مكس',5.000],['عائلي XL - دجاج',5.000],['عائلي XL - لحم',6.000],['عائلي XL - مكس',6.000]]},
+ {cat:'البيتزا',name:'بيتزا شاورما',options:[['صغير',1.500],['وسط',2.700],['كبير',3.500]]},
+ {cat:'البيتزا',name:'بيتزا مكس',options:[['صغير',1.500],['وسط',2.500],['كبير',3.500]]},
+ {cat:'البيتزا',name:'بيتزا ببروني',options:[['صغير',1.500],['وسط',2.700],['كبير',3.500]]},
+ {cat:'البيتزا',name:'بيتزا نقانق',options:[['صغير',1.500],['وسط',2.500],['كبير',3.500]]},
+ {cat:'البيتزا',name:'بيتزا لحم',options:[['صغير',1.500],['وسط',2.500],['كبير',3.500]]},
+ {cat:'البيتزا',name:'بيتزا خضار',options:[['صغير',1.500],['وسط',2.500],['كبير',3.500]]},
+ {cat:'البيتزا',name:'بيتزا دجاج',options:[['صغير',1.500],['وسط',2.500],['كبير',3.500]]},
+ {cat:'البيتزا',name:'بيتزا روبيان',options:[['صغير',1.800],['وسط',2.800],['كبير',3.800]]},
+ {cat:'البيتزا',name:'بيتزا تكه',options:[['صغير',1.500],['وسط',2.700],['كبير',3.500]]},
+ {cat:'الكريسبي',name:'بكس كرسبي',price:1.700},{cat:'الكريسبي',name:'جامبو كريسبي',price:1.400},{cat:'الكريسبي',name:'صاروخ كرسبي',price:1.000},{cat:'الكريسبي',name:'برجر كرسبي',price:1.000},{cat:'الكريسبي',name:'ملغوم جرسبي جبن',price:1.200},
+ {cat:'الصواريخ',name:'تكة لحم',price:.900},{cat:'الصواريخ',name:'تكة دجاج',price:.800},{cat:'الصواريخ',name:'كباب لحم',price:.800},{cat:'الصواريخ',name:'كباب دجاج',price:.800},
+ {cat:'الفطائر',name:'لبنة (زعتر-عسل-زيتون)',price:1.000},{cat:'الفطائر',name:'جبن مع بيض',price:1.000},{cat:'الفطائر',name:'جبن كرافت عسل',price:1.000},{cat:'الفطائر',name:'جبن نقانق',price:1.000},{cat:'الفطائر',name:'جبن لحم',price:1.000},{cat:'الفطائر',name:'جبن دجاج',price:1.000},{cat:'الفطائر',name:'عزيزة لحم',price:1.000},{cat:'الفطائر',name:'عزيزة دجاج',price:1.000},
+ {cat:'البرجر',name:'برجر لحم طازج',price:1.000},{cat:'البرجر',name:'برجر دجاج طازج',price:1.000},{cat:'البرجر',name:'برجر الحديقة لحم',price:1.200},{cat:'البرجر',name:'برجر الحديقة دجاج',price:1.200},
+ {cat:'الفرايز',name:'فرايز شورما دجاج',price:1.500},{cat:'الفرايز',name:'فرايز شورما لحم',price:1.500},{cat:'الفرايز',name:'فرايز تكه دجاج',price:1.500},{cat:'الفرايز',name:'فرايز تكه لحم',price:1.500},{cat:'الفرايز',name:'فرايز كريسبي',price:1.500},
+ {cat:'المشاوي',name:'صحن مشاوي',price:3.500},{cat:'المشاوي',name:'صحن مشاوي صغير',price:2.000},{cat:'المشاوي',name:'صحن مشاوي متوسط',price:6.500},{cat:'المشاوي',name:'صحن مشاوي كبير',price:10.000},{cat:'المشاوي',name:'صحن مشاوي عائلي',price:13.000},{cat:'المشاوي',name:'صحن مشكل الحديقة متوسط',price:4.000},{cat:'المشاوي',name:'صحن مشكل الحديقة كبير',price:6.500},{cat:'المشاوي',name:'صحن مشكل الحديقة عائلي',price:12.000},{cat:'المشاوي',name:'دجاج كامل على الفحم',price:3.000},{cat:'المشاوي',name:'نص دجاج على الفحم',price:1.500},
+ {cat:'العصائر والمشروبات',name:'كركديه',price:.700},{cat:'العصائر والمشروبات',name:'عصير الحديقة الخاص',price:1.000},{cat:'العصائر والمشروبات',name:'البرتقال',price:1.000},{cat:'العصائر والمشروبات',name:'المانجو',price:1.000},{cat:'العصائر والمشروبات',name:'افكادو',price:1.000},{cat:'العصائر والمشروبات',name:'الاناناس',price:.800},{cat:'العصائر والمشروبات',name:'ليمون',price:.600},{cat:'العصائر والمشروبات',name:'نعناع',price:.800},{cat:'العصائر والمشروبات',name:'بطيخ سلاش',price:1.000},{cat:'العصائر والمشروبات',name:'كوكتيل',price:.600},{cat:'العصائر والمشروبات',name:'موز',price:.500},{cat:'العصائر والمشروبات',name:'فيمتو',price:.700},{cat:'العصائر والمشروبات',name:'موهيتو',price:1.000},{cat:'العصائر والمشروبات',name:'روب رمان',price:1.000},{cat:'العصائر والمشروبات',name:'روب مانجو',price:1.000},{cat:'العصائر والمشروبات',name:'روب فراولة',price:1.000},{cat:'العصائر والمشروبات',name:'لبن',price:.400},{cat:'العصائر والمشروبات',name:'بالثوم',price:.200},{cat:'العصائر والمشروبات',name:'عصير',price:.100},{cat:'العصائر والمشروبات',name:'ماء',price:null,note:'السعر غير ظاهر مقابل هذا الصنف في صفحة المشروبات بالملف المرسل.'},
+ {cat:'المقبلات',name:'المتبل',options:[['الصغير',.500],['الكبير',1.000]]},{cat:'المقبلات',name:'الحمص',options:[['الصغير',.500],['الكبير',1.000]]},{cat:'المقبلات',name:'صحن توميه',options:[['الصغير',.800],['الكبير',1.500]]},{cat:'المقبلات',name:'تشيبس مقلي',options:[['الصغير',.500],['الكبير',1.000]]},{cat:'المقبلات',name:'فتوش',options:[['الصغير',.800],['الكبير',1.500]]},{cat:'المقبلات',name:'سلطة يونانيه',options:[['الصغير',.800],['الكبير',1.500]]},{cat:'المقبلات',name:'سلطة زيتون',options:[['الصغير',.800],['الكبير',1.500]]},
+ {cat:'العصائر والمشروبات',name:'كينزا',price:.300}
+];
+MENU.forEach((x,i)=>x.id=i);
+const $=id=>document.getElementById(id),fmt=n=>Number(n).toFixed(3)+' ر.ع';
+let cat='الكل',expanded=null,cart=JSON.parse(localStorage.getItem('tg_izki_cart_v2')||'{}'),orderType='pickup',payment='cash',coords=null,locFailed=false;
+Object.entries(cart).forEach(([k,c])=>{const x=MENU[c?.id],o=x?.options?.find(o=>o[0]===c.opt);if(!x||(x.options&&!o)||!(c.qty>0))delete cart[k];else c.price=x.options?o[1]:x.price});
+
+function safe(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toast(m){$('toast').textContent=m;$('toast').classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').classList.remove('show'),1700)}
+function save(){localStorage.setItem('tg_izki_cart_v2',JSON.stringify(cart))}
+function counterUp(name){fetch(`${COUNTER_BASE}${COUNTER_NS}/${name}/up`,{mode:'no-cors',cache:'no-store'}).catch(()=>{})}
+function trackVisit(){counterUp('pageviews');if(!sessionStorage.getItem('tg_izki_session')){sessionStorage.setItem('tg_izki_session','1');counterUp('sessions')}}
+function categoryList(){return ['الكل',...new Set(MENU.map(x=>x.cat))]}
+function renderCats(){$('chips').innerHTML=categoryList().map(c=>`<button class="chip ${c===cat?'active':''}" data-cat="${safe(c)}">${c==='الكل'?'كل الأقسام':(CAT_ICON[c]||'•')+' '+safe(c)}</button>`).join('');document.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{cat=b.dataset.cat;expanded=null;$('search').value='';renderCats();renderMenu()})}
+function priceLabel(x){if(x.price!=null)return fmt(x.price);if(x.options?.length)return 'من '+fmt(Math.min(...x.options.map(o=>o[1])));return 'السعر عند الفرع'}
+function lineKey(id,opt){return id+'::'+opt}
+function lineQty(id,opt=''){return cart[lineKey(id,opt)]?.qty||0}
+function dishQty(id){return Object.values(cart).reduce((n,c)=>n+(c.id===id?c.qty:0),0)}
+function cardHTML(x){const has=x.options?.length,q=dishQty(x.id);return `<article class="dish ${expanded===x.id?'expanded':''}" data-dish="${x.id}"><div class="dishMain" data-main-action="${x.id}"><div class="dishIcon">${CAT_ICON[x.cat]||'🍴'}</div><div><div class="dishName">${safe(x.name)}</div><div class="dishMeta">${has?'اضغط الصنف لعرض الخيارات، ثم اضغط الخيار عدة مرات للكمية':'اضغط على الصنف أو زر الإضافة عدة مرات للكمية'}${q?` <span class="dishHasQty">• في السلة ${q}</span>`:''}</div></div><div class="dishSide"><span class="dishPrice">${priceLabel(x)}</span><button class="addBtn" data-action="${x.id}">${has?(expanded===x.id?'مفتوح ✓':'اختيار'):`أضف +${q?` <span class="inlineQty">×${q}</span>`:''}`}</button></div></div>${has?`<div class="choicePanel"><div class="choiceTop"><b>اضغط نفس الخيار أكثر من مرة — العدد يظهر فورًا بجانبه</b><button class="hideChoices" data-hide="${x.id}">إغلاق ✕</button></div><div class="choiceGrid">${x.options.map((o,i)=>{const oq=lineQty(x.id,o[0]);return `<button class="choice" data-choice="${x.id}" data-op="${i}"><span>${safe(o[0])}</span><span class="choiceSide"><b>${fmt(o[1])}</b>${oq?`<em class="choiceQty">×${oq}</em>`:''}</span></button>`}).join('')}</div></div>`:''}</article>`}
+function renderMenu(){const q=$('search').value.trim().toLowerCase();const list=MENU.filter(x=>q?(`${x.name} ${x.cat}`.toLowerCase().includes(q)):(cat==='الكل'||x.cat===cat));$('menuCount').textContent=list.length+' صنف';$('menuList').innerHTML=list.length?list.map(cardHTML).join(''):'<div class="empty">لا توجد نتائج مطابقة.</div>';bindMenu()}
+function performDishAction(id){const x=MENU[id];if(!x)return;if(x.options?.length){if(expanded===id)return;expanded=id;renderMenu();setTimeout(()=>document.querySelector(`[data-dish="${id}"]`)?.scrollIntoView({behavior:'smooth',block:'nearest'}),30)}else addLine(id,'',x.price)}
+function bindMenu(){document.querySelectorAll('[data-main-action]').forEach(row=>row.onclick=e=>{if(e.target.closest('button'))return;performDishAction(Number(row.dataset.mainAction))});document.querySelectorAll('[data-action]').forEach(b=>b.onclick=e=>{e.stopPropagation();performDishAction(Number(b.dataset.action))});document.querySelectorAll('[data-hide]').forEach(b=>b.onclick=e=>{e.stopPropagation();expanded=null;renderMenu()});document.querySelectorAll('[data-choice]').forEach(b=>b.onclick=e=>{e.stopPropagation();const x=MENU[Number(b.dataset.choice)],o=x.options[Number(b.dataset.op)];addLine(x.id,o[0],o[1])})}
+function pulseCart(qty){const btn=$('openCart');if(!btn)return;btn.classList.remove('cartJump','cartMilestone');void btn.offsetWidth;btn.classList.add(qty>0&&qty%4===0?'cartMilestone':'cartJump');setTimeout(()=>btn.classList.remove('cartJump','cartMilestone'),720)}
+function updateDishUI(id,opt=''){const dish=document.querySelector(`[data-dish="${id}"]`);if(!dish)return;const x=MENU[id],total=dishQty(id),meta=dish.querySelector('.dishMeta');let totalBadge=dish.querySelector('.dishHasQty');if(total){if(!totalBadge){totalBadge=document.createElement('span');totalBadge.className='dishHasQty';meta?.append(' ',totalBadge)}totalBadge.textContent='• في السلة '+total}else totalBadge?.remove();if(x.options?.length&&opt){const oi=x.options.findIndex(o=>o[0]===opt),choice=dish.querySelector(`[data-choice="${id}"][data-op="${oi}"]`);if(choice){let badge=choice.querySelector('.choiceQty');const q=lineQty(id,opt);if(q){if(!badge){badge=document.createElement('em');badge.className='choiceQty';choice.querySelector('.choiceSide')?.appendChild(badge)}badge.textContent='×'+q}else badge?.remove()}}else if(!x.options?.length){const btn=dish.querySelector('.addBtn');if(btn)btn.innerHTML=`أضف +${total?` <span class="inlineQty">×${total}</span>`:''}`}}
+function addLine(id,opt,price){const k=lineKey(id,opt);if(!cart[k])cart[k]={id,opt,price,qty:0};cart[k].qty++;const qty=cart[k].qty;save();renderCart();updateDishUI(id,opt);pulseCart(qty);toast(qty%4===0?`العدد الآن ${qty} — السلة بالأعلى`:`تمت الإضافة — العدد ${qty}`)}
+function changeQty(k,d){if(!cart[k])return;cart[k].qty+=d;if(cart[k].qty<=0)delete cart[k];save();renderCart()}
+function removeLine(k){delete cart[k];save();renderCart()}
+function stats(){let count=0,sum=0,unknown=0;Object.values(cart).forEach(c=>{count+=c.qty;if(c.price==null)unknown+=c.qty;else sum+=c.qty*c.price});return{count,sum,unknown}}
+function renderCart(){const s=stats();$('headCount').textContent=s.count;$('floatCount').textContent=s.count+' صنف';$('floatTotal').textContent=fmt(s.sum);$('grandTotal').textContent=fmt(s.sum);$('floatCart').hidden=!s.count;const lines=Object.entries(cart);$('cartBody').innerHTML=lines.length?lines.map(([k,c])=>{const x=MENU[c.id];return `<div class="cartLine"><div class="cartTop"><div><h4>${safe(x.name)}${c.opt?' - '+safe(c.opt):''}</h4><small>${c.price==null?'السعر عند الفرع':fmt(c.price)+' للوحدة'}</small></div><b>${c.price==null?'يُؤكد من الفرع':fmt(c.price*c.qty)}</b></div><div class="cartQty"><button data-dec="${encodeURIComponent(k)}">−</button><b>${c.qty}</b><button data-inc="${encodeURIComponent(k)}">+</button><button class="remove" data-remove="${encodeURIComponent(k)}">حذف</button></div></div>`}).join(''):'<div class="empty">السلة فارغة. اختر أصنافك من القائمة.</div>';document.querySelectorAll('[data-dec]').forEach(b=>b.onclick=()=>changeQty(decodeURIComponent(b.dataset.dec),-1));document.querySelectorAll('[data-inc]').forEach(b=>b.onclick=()=>changeQty(decodeURIComponent(b.dataset.inc),1));document.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>removeLine(decodeURIComponent(b.dataset.remove)))}
+function openCart(){$('cartOverlay').classList.add('open');$('sheet').classList.add('open');$('sheet').setAttribute('aria-hidden','false');document.body.classList.add('lock')}
+function closeCart(){$('cartOverlay').classList.remove('open');$('sheet').classList.remove('open');$('sheet').setAttribute('aria-hidden','true');document.body.classList.remove('lock')}
+function setOrderType(t){orderType=t;document.querySelectorAll('[data-type]').forEach(b=>b.classList.toggle('active',b.dataset.type===t));const delivery=t==='delivery';$('deliveryBox').classList.toggle('show',delivery);$('pickupPhoneWrap').style.display=delivery?'none':'block';$('deliveryPhone').required=delivery;$('deliveryPhone').setAttribute('aria-required',delivery?'true':'false');if(!delivery)$('deliveryPhone').classList.remove('invalid')}
+function setPayment(p){payment=p;document.querySelectorAll('[data-pay]').forEach(b=>b.classList.toggle('active',b.dataset.pay===p));$('transferBox').classList.toggle('show',p==='transfer')}
+function copyBank(){const done=()=>toast('تم نسخ رقم التحويل');if(navigator.clipboard?.writeText)navigator.clipboard.writeText(BANK).then(done).catch(()=>prompt('رقم التحويل',BANK));else prompt('رقم التحويل',BANK)}
+function locate(){if(!navigator.geolocation){locFailed=true;$('locStatus').textContent='المتصفح لا يدعم تحديد الموقع. أرسل الطلب ثم شارك موقعك داخل واتساب.';return}$('locStatus').textContent='جارٍ تحديد موقعك...';navigator.geolocation.getCurrentPosition(p=>{coords={lat:p.coords.latitude,lon:p.coords.longitude};locFailed=false;$('locStatus').textContent='تم إرفاق الموقع. سيحدد الفرع قيمة التوصيل بعد مراجعته.'},()=>{locFailed=true;$('locStatus').textContent='تعذر تحديد الموقع. أرسل الطلب ثم شارك موقعك داخل واتساب.'},{enableHighAccuracy:true,timeout:10000,maximumAge:60000})}
+function prepareOrderLink(e){
+ const s=stats();
+ const link=e.currentTarget;
+ if(!s.count){e.preventDefault();return toast('أضف أصنافًا أولًا')}
+ const name=$('customerName').value.trim();
+ const phone=orderType==='delivery'?$('deliveryPhone').value.trim():$('customerPhone').value.trim();
+ const note=$('orderNote').value.trim();
+ if(orderType==='delivery'&&!phone){e.preventDefault();$('deliveryPhone').classList.add('invalid');$('deliveryPhone').focus();return toast('رقم الهاتف إلزامي للتوصيل')}
+ $('deliveryPhone').classList.remove('invalid');
+ if(orderType==='delivery'&&!coords&&!locFailed){e.preventDefault();return toast('أرفق موقعك للتوصيل')}
+ const lines=['⚠️ *هذا الطلب خاص بالحديقة التركية – فرع إزكي فقط*','','🧾 *طلب جديد*',''];
+ Object.values(cart).forEach(c=>{const x=MENU[c.id];lines.push(`• ${x.name}${c.opt?' - '+c.opt:''}${c.qty>1?' — العدد '+c.qty:''}`)});
+ lines.push('',`💰 *${s.unknown?'قيمة الأصناف المسعّرة':'قيمة الأصناف'}: ${fmt(s.sum)}*`);
+ if(s.unknown)lines.push(`ℹ️ يوجد ${s.unknown} صنف/وحدة سعرها يُؤكد من الفرع.`);
+ lines.push(`🏪 طريقة الطلب: ${orderType==='pickup'?'استلام من الفرع':'توصيل'}`,`💳 الدفع: ${payment==='cash'?'كاش':'تحويل'}`);
+ if(payment==='transfer')lines.push(`🏦 رقم التحويل: ${BANK}`);
+ if(orderType==='delivery'){
+   lines.push('🚗 قيمة التوصيل: سيتم تحديدها من قِبل الفرع بعد مراجعة الموقع.');
+   lines.push(coords?`📍 الموقع: https://maps.google.com/?q=${coords.lat},${coords.lon}`:'📍 الموقع: سيرسله العميل هنا في واتساب.');
+ }
+ if(name)lines.push(`👤 الاسم: ${name}`);
+ if(phone)lines.push(`📞 رقم العميل: ${phone}`);
+ if(note)lines.push(`📝 ملاحظة: ${note}`);
+ lines.push('','📌 الطلب موجه إلى فرع إزكي فقط.');
+ counterUp('orders');
+ counterUp(orderType==='delivery'?'delivery-orders':'pickup-orders');
+ link.href=`https://api.whatsapp.com/send?phone=${WA}&text=${encodeURIComponent(lines.join('\n'))}`;
+ toast('جارٍ فتح واتساب...');
+}
+
+$('search').addEventListener('input',()=>{expanded=null;renderMenu()});$('openCart').onclick=openCart;$('floatCart').onclick=openCart;$('closeCart').onclick=closeCart;$('cartOverlay').onclick=closeCart;$('locateBtn').onclick=locate;$('sendOrder').addEventListener('click',prepareOrderLink);$('copyBank').onclick=copyBank;$('copyBankCart').onclick=copyBank;$('deliveryPhone').addEventListener('input',()=>$('deliveryPhone').classList.remove('invalid'));document.querySelectorAll('[data-type]').forEach(b=>b.onclick=()=>setOrderType(b.dataset.type));document.querySelectorAll('[data-pay]').forEach(b=>b.onclick=()=>setPayment(b.dataset.pay));document.addEventListener('keydown',e=>{if(e.key==='Escape'){expanded=null;renderMenu();closeCart()}});
+renderCats();renderMenu();renderCart();setOrderType('pickup');setPayment('cash');trackVisit();
+setTimeout(()=>$('intro').classList.add('out'),2100);setTimeout(()=>$('intro')?.remove(),2800);
+
+/* اللمسات المشتركة مع بقية التطبيقات: لون أسبوعي، تحية، وميض الأزرار، تثبيت، مشاركة، عمل دون إنترنت */
+const GLOWS=['#0f6b62','#7a2a24','#6b5310','#1c4f86','#5a2f7a','#2f6b2a','#8a4312'];
+document.documentElement.style.setProperty('--glow',GLOWS[Math.floor(Date.now()/6048e5)%GLOWS.length]);
+{const h=new Date().getHours();$('introHi').textContent=(h>=4&&h<12?'صباح الخير':'مساء الخير')+'، حيّاكم الله'}
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('.primary,.ghost,.chip,.addBtn,.choice,.seg,.send,.floatCart,.appCard button,.dishMain');if(!b)return;const r=b.getBoundingClientRect(),d=Math.min(Math.max(r.width,r.height),160),f=document.createElement('i');f.className='flash';f.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.appendChild(f);setTimeout(()=>f.remove(),600)});
+let installEvt=null;
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)$('installBtn').hidden=true;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e});
+addEventListener('appinstalled',()=>{$('installBtn').hidden=true;toast('تم تثبيت التطبيق')});
+$('installBtn').onclick=async()=>{if(installEvt){installEvt.prompt();await installEvt.userChoice;installEvt=null}else alert(/iphone|ipad|ipod/i.test(navigator.userAgent)?'من سفاري: اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».':'من قائمة المتصفح ⋮ اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».')};
+$('shareBtn').onclick=()=>{const url=location.origin+location.pathname,text='الحديقة التركية – فرع إزكي: القائمة والطلب عبر واتساب';if(navigator.share)navigator.share({title:'الحديقة التركية – فرع إزكي',text,url}).catch(()=>{});else open('https://wa.me/?text='+encodeURIComponent(text+'\n'+url),'_blank','noopener')};
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
 </body>
 </html>

@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "الحديقة التركية - فرع إزكي",
+  "short_name": "حديقة إزكي",
+  "description": "القائمة والطلب عبر واتساب - فرع إزكي",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#040807",
+  "theme_color": "#040807",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
